@@ -1,0 +1,8 @@
+# Build Log — TokenTrim (by Meterline)
+
+## Day 1 — 2026-12-16
+**Hours worked:** 2.5
+**Shipped today:** Scaffolded the Next.js 15 + TypeScript + Tailwind CSS project (`tokentrim`), named the product **TokenTrim**, researched and encoded published per-token, prompt-caching, and batch API pricing for 18 models across 6 providers (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq-hosted Llama), implemented the deterministic sequential cost engine (`src/lib/costEngine.ts`) with strict non-double-counting lever ordering, added Zod-based LLM intake schema validation (`src/lib/intakeValidator.ts`), wrote 10 automated Vitest unit tests (7 cost-engine tests + 3 intake validator tests), and configured GitHub Actions CI (`.github/workflows/ci.yml`).
+**Learned:** Designing the lever order explicitly (Model Downgrade → Prompt Caching on the *selected* model → Batch Pricing on post-caching spend → Smart Routing strictly on the *non-batch* share → Meterline 20% committed discount) eliminates subtle double-counting bugs where caching or batch discounts are mistakenly computed on the original expensive model.
+**Stuck on:** PowerShell execution policy blocked `npm.ps1` locally on Windows; resolved cleanly by invoking `npm.cmd` and verifying CI runs cleanly on Linux in GitHub Actions.
+**Tomorrow:** Build the interactive multi-line Workload Input UI with localStorage state persistence across page reloads, connect the deterministic Cost Engine to the live Results Page (headline savings, per-line breakdown, top-3 comparison table, lever contribution chart, and conditional CTAs), and start the Plain-English AI Intake API route.
