@@ -8,6 +8,12 @@ import {
 } from "./costEngine.ts";
 import { validateIntakePayload } from "./intakeValidator.ts";
 import { MODEL_CATALOG, getModelById } from "./models.ts";
+import {
+  MAX_DAILY_LLM_CALLS,
+  checkAndIncrementDailyLlmCap,
+  checkIpRateLimit,
+  resetRateLimitersForTest,
+} from "./rateLimit.ts";
 import type { WorkloadLine } from "./types.ts";
 
 describe("TokenTrim Deterministic Cost Engine", () => {
@@ -237,5 +243,28 @@ describe("Plain-English LLM Intake Schema Validator", () => {
 
     const res = validateIntakePayload(badNumbersPayload);
     assert.equal(res.ok, false);
+  });
+});
+
+describe("Abuse Protection & Rate Limiting", () => {
+  it("enforces per-IP sliding window rate limits and returns retryAfterSeconds", () => {
+    resetRateLimitersForTest();
+    const t0 = 1_700_000_000_000;
+    assert.equal(checkIpRateLimit("intake:1.2.3.4", 2, 60_000, t0).allowed, true);
+    assert.equal(checkIpRateLimit("intake:1.2.3.4", 2, 60_000, t0 + 1000).allowed, true);
+    const blocked = checkIpRateLimit("intake:1.2.3.4", 2, 60_000, t0 + 2000);
+    assert.equal(blocked.allowed, false);
+    assert.ok(blocked.retryAfterSeconds > 0);
+  });
+
+  it("enforces hard daily LLM call cap to keep spend strictly under $5/day", () => {
+    resetRateLimitersForTest();
+    for (let i = 0; i < MAX_DAILY_LLM_CALLS; i++) {
+      assert.equal(checkAndIncrementDailyLlmCap("2026-12-17").allowed, true);
+    }
+    const overCap = checkAndIncrementDailyLlmCap("2026-12-17");
+    assert.equal(overCap.allowed, false);
+    // Resets cleanly on next UTC day
+    assert.equal(checkAndIncrementDailyLlmCap("2026-12-18").allowed, true);
   });
 });
