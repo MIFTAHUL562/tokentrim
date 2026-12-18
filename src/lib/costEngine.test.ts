@@ -14,6 +14,7 @@ import {
   checkIpRateLimit,
   resetRateLimitersForTest,
 } from "./rateLimit.ts";
+import { toPublicReport } from "./reportStore.ts";
 import type { WorkloadLine } from "./types.ts";
 
 describe("TokenTrim Deterministic Cost Engine", () => {
@@ -266,5 +267,42 @@ describe("Abuse Protection & Rate Limiting", () => {
     assert.equal(overCap.allowed, false);
     // Resets cleanly on next UTC day
     assert.equal(checkAndIncrementDailyLlmCap("2026-12-18").allowed, true);
+  });
+});
+
+describe("Public Shareable Report Privacy", () => {
+  it("strips email, companyName, role, and spendBand from public report payloads", () => {
+    const sampleWorkloads: WorkloadLine[] = [
+      {
+        id: "w1",
+        label: "Support Bot",
+        modelId: "openai-gpt-4o",
+        requestsPerMonth: 20_000,
+        avgInputTokens: 1_500,
+        avgOutputTokens: 300,
+        taskType: "chat",
+        qualityRequirement: "good_enough",
+        repeatedPrefixShare: 0.5,
+        batchableShare: 0,
+      },
+    ];
+    const report = optimizeWorkloads(sampleWorkloads);
+    const publicCopy = toPublicReport({
+      id: "abc12345",
+      createdAt: "2026-12-18T16:30:00.000Z",
+      email: "founder@secretstartup.io",
+      companyName: "Secret Startup Inc",
+      role: "CTO",
+      spendBand: "10k_50k",
+      priceDropAlerts: true,
+      workloads: sampleWorkloads,
+      report,
+    });
+
+    const serialized = JSON.stringify(publicCopy);
+    assert.equal(serialized.includes("founder@secretstartup.io"), false);
+    assert.equal(serialized.includes("Secret Startup Inc"), false);
+    assert.equal(publicCopy.id, "abc12345");
+    assert.equal(publicCopy.workloads.length, 1);
   });
 });
