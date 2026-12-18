@@ -2,7 +2,8 @@
 
 import React from "react";
 import { ArrowRight, CheckCircle2, Info, Sparkles, TrendingDown, ShieldCheck } from "lucide-react";
-import type { CostOptimizationReport } from "@/lib/types";
+import type { CostOptimizationReport, WorkloadLine } from "@/lib/types";
+import SaveReportForm from "./SaveReportForm";
 
 function formatUsd(amount: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -14,9 +15,15 @@ function formatUsd(amount: number): string {
 
 interface ResultsDashboardProps {
   report: CostOptimizationReport;
+  workloads?: WorkloadLine[];
+  isPublicView?: boolean;
 }
 
-export default function ResultsDashboard({ report }: ResultsDashboardProps) {
+export default function ResultsDashboard({
+  report,
+  workloads,
+  isPublicView = false,
+}: ResultsDashboardProps) {
   const leverItems = [
     {
       key: "modelDowngrade",
@@ -271,14 +278,10 @@ export default function ResultsDashboard({ report }: ResultsDashboardProps) {
         ))}
       </div>
 
-      {/* Placeholder anchor for Day 3 Lead Capture & Shareable URL */}
-      <div
-        id="save-report"
-        className="rounded-2xl border border-dashed border-indigo-500/40 bg-slate-900/60 p-5 text-center text-sm text-slate-300"
-      >
-        <span className="font-semibold text-indigo-300">Save &amp; Share Report:</span> Backend
-        persistence, email report delivery, and shareable OG links ship in Day 3!
-      </div>
+      {/* Post-Results Lead Capture & Shareable Public URL */}
+      {!isPublicView && workloads && (
+        <SaveReportForm workloads={workloads} report={report} />
+      )}
     </section>
   );
 }

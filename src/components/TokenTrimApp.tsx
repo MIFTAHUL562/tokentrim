@@ -92,7 +92,7 @@ export default function TokenTrimApp() {
       />
 
       <div ref={resultsRef} className="scroll-mt-8">
-        <ResultsDashboard report={report} />
+        <ResultsDashboard report={report} workloads={workloads} />
       </div>
     </div>
   );
