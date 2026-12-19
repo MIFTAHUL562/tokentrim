@@ -20,3 +20,10 @@
 **Learned:** Recomputing `optimizeWorkloads` server-side inside `POST /api/reports` (instead of trusting client-submitted dollar totals) ensures shared public links and OG cards can never be spoofed with fake savings figures.
 **Stuck on:** Keeping `/api/og` fast without custom webfont fetch failures; solved using clean system sans-serif layout with `next/og` `ImageResponse` on the Edge runtime.
 **Tomorrow:** Deploy live to Vercel, connect environment variables (Supabase / Resend / Gemini), run Lighthouse mobile checks (Performance >= 85, Accessibility >= 90, Best Practices >= 90), and conduct 3 real customer conversations for `CUSTOMER_CONVERSATIONS.md`.
+
+## Day 4 — 2026-12-19
+**Hours worked:** 2.5
+**Shipped today:** Polished the landing experience with Product-Hunt-ready copy, clearly labeled mocked social proof, and an accessible 5-question FAQ (`src/components/LandingSections.tsx`), configured default Open Graph & Twitter card metadata in `src/app/layout.tsx`, and authored four core engineering & product documents at the repo root: `ARCHITECTURE.md` (with Mermaid diagram and 10k reports/day scaling plan), `PROMPTS.md`, `TESTS.md`, and `LANDING_COPY.md`. Verified clean `typecheck`, `lint`, `13/13` unit tests, and production `next build`.
+**Learned:** Using native semantic HTML (`<details>` / `<summary>` for the FAQ and `<figure>` / `<blockquote>` for social proof) delivers keyboard accessibility out of the box with zero extra client JavaScript—keeping our First Load JS lean for Lighthouse mobile scores.
+**Stuck on:** Ensuring hero headline and subheadline stayed strictly within Credex's word-count limits (<= 10 words and <= 25 words) while still communicating all 5 savings levers clearly; solved by trimming filler words and letting the interactive cards show the details.
+**Tomorrow:** Deploy live to Vercel, verify the deployed URL in incognito and Lighthouse mobile, conduct 3 real customer conversations for `CUSTOMER_CONVERSATIONS.md`, and complete the remaining entrepreneurial & reflection docs (`GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md`, `RETRO.md`, `README.md`).
