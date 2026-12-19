@@ -1,4 +1,5 @@
 import TokenTrimApp from "@/components/TokenTrimApp";
+import LandingSections from "@/components/LandingSections";
 
 export default function HomePage() {
   return (
@@ -11,13 +12,14 @@ export default function HomePage() {
           Cut your LLM API bill without cutting quality.
         </h1>
         <p className="mt-3 max-w-2xl text-base text-slate-300 sm:text-lg">
-          Compare 18 models across OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek,
-          and Groq. See exact deterministic savings from model downgrades, prompt caching,
-          24h batch pricing, smart routing, and committed capacity.
+          Find exact, zero-double-counting savings across 6 LLM providers—from model downgrades,
+          prompt caching, batch pricing, and smart routing—in 60 seconds.
         </p>
       </header>
 
       <TokenTrimApp />
+
+      <LandingSections />
 
       <footer className="mt-16 border-t border-slate-800/80 pt-6 text-center text-xs text-slate-400">
         TokenTrim by Meterline · All pricing verified against official provider docs (Dec 2026).
