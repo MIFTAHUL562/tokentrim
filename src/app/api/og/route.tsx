@@ -60,16 +60,16 @@ export async function GET(req: NextRequest) {
               color: "#6ee7b7",
             }}
           >
-            {pct}% Cost Reduction
+            {`${pct}% Cost Reduction`}
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div style={{ fontSize: 28, color: "#94a3b8", fontWeight: 600 }}>
+          <div style={{ display: "flex", fontSize: 28, color: "#94a3b8", fontWeight: 600 }}>
             Projected Annual LLM API Savings
           </div>
-          <div style={{ fontSize: 96, fontWeight: 900, color: "#34d399", lineHeight: 1 }}>
-            {annual} / yr
+          <div style={{ display: "flex", fontSize: 96, fontWeight: 900, color: "#34d399", lineHeight: 1 }}>
+            {`${annual} / yr`}
           </div>
         </div>
 
@@ -85,8 +85,10 @@ export async function GET(req: NextRequest) {
               padding: "24px 28px",
             }}
           >
-            <div style={{ fontSize: 20, color: "#94a3b8" }}>Current Monthly Spend</div>
-            <div style={{ fontSize: 42, fontWeight: 800, marginTop: "6px" }}>{current}/mo</div>
+            <div style={{ display: "flex", fontSize: 20, color: "#94a3b8" }}>Current Monthly Spend</div>
+            <div style={{ display: "flex", fontSize: 42, fontWeight: 800, marginTop: "6px" }}>
+              {`${current}/mo`}
+            </div>
           </div>
 
           <div
@@ -100,9 +102,9 @@ export async function GET(req: NextRequest) {
               padding: "24px 28px",
             }}
           >
-            <div style={{ fontSize: 20, color: "#a7f3d0" }}>Optimized Monthly Spend</div>
-            <div style={{ fontSize: 42, fontWeight: 800, color: "#6ee7b7", marginTop: "6px" }}>
-              {optimized}/mo
+            <div style={{ display: "flex", fontSize: 20, color: "#a7f3d0" }}>Optimized Monthly Spend</div>
+            <div style={{ display: "flex", fontSize: 42, fontWeight: 800, color: "#6ee7b7", marginTop: "6px" }}>
+              {`${optimized}/mo`}
             </div>
           </div>
         </div>

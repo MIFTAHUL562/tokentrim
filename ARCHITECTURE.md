@@ -19,7 +19,7 @@ flowchart TD
       UI -->|Post-Results Email Save| API_REP[POST /api/reports]
       API_REP --> RL2[Per-IP Rate Limit 10/hr]
       RL2 --> CE_SRV[Server-Side Recompute]
-      CE_SRV --> DB[(Supabase Postgres / Local JSON Fallback)]
+      CE_SRV --> DB[(Supabase Postgres / Stateless s1_ Fallback)]
       CE_SRV --> MAIL[Resend Transactional Email]
 
       PUB[GET /r/:id Public Page] --> STRIP[PII Stripper: toPublicReport]
@@ -41,7 +41,7 @@ flowchart TD
 4. **Lead Capture & Shareable Report (`POST /api/reports` → `/r/[id]`):**
    - Only shown *after* results are displayed.
    - Server validates email/workloads with Zod, **recomputes the entire report deterministically server-side** (preventing client tampering), persists the record in Supabase Postgres (`tokentrim_reports`), emails the link via Resend, and returns `/r/[id]`.
-   - `/r/[id]` calls `getPublicReportById()`, which explicitly allowlists only non-PII columns (`id`, `created_at`, `workloads`, `report`), and generates dynamic social preview cards via Edge `/api/og`.
+   - `/r/[id]` calls `getPublicReportById()`, which explicitly allowlists only non-PII columns (`id`, `created_at`, `workloads`, `report`) from Supabase—or decodes and Zod-validates deflate-compressed zero-PII `s1_` slugs across cold serverless instances when Supabase is unconfigured—and generates dynamic social preview cards via Edge `/api/og`.
 
 ## 3. Why We Chose This Stack
 - **Next.js 15 (App Router) + TypeScript (`strict: true`):** Unifies static/SSR pages, serverless API routes (`/api/intake`, `/api/reports`), and Edge OG image rendering (`/api/og`) in one deployable unit with shared domain types between client and server.

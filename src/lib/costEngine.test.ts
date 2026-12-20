@@ -14,7 +14,11 @@ import {
   checkIpRateLimit,
   resetRateLimitersForTest,
 } from "./rateLimit.ts";
-import { toPublicReport } from "./reportStore.ts";
+import {
+  decodeStatelessReportId,
+  encodeStatelessReportId,
+  toPublicReport,
+} from "./reportStore.ts";
 import type { WorkloadLine } from "./types.ts";
 
 describe("TokenTrim Deterministic Cost Engine", () => {
@@ -304,5 +308,57 @@ describe("Public Shareable Report Privacy", () => {
     assert.equal(serialized.includes("Secret Startup Inc"), false);
     assert.equal(publicCopy.id, "abc12345");
     assert.equal(publicCopy.workloads.length, 1);
+  });
+
+  it("round-trips stateless serverless report IDs across cold instances with zero PII", () => {
+    const sampleWorkloads: WorkloadLine[] = [
+      {
+        id: "saved-1",
+        label: "Customer Support Chat",
+        modelId: "anthropic-claude-opus-4",
+        requestsPerMonth: 80_000,
+        avgInputTokens: 2_400,
+        avgOutputTokens: 500,
+        taskType: "chat",
+        qualityRequirement: "good_enough",
+        repeatedPrefixShare: 0.55,
+        batchableShare: 0.2,
+      },
+      {
+        id: "saved-2",
+        label: "Nightly Ticket Triage",
+        modelId: "openai-gpt-4o",
+        requestsPerMonth: 150_000,
+        avgInputTokens: 1_200,
+        avgOutputTokens: 150,
+        taskType: "classification",
+        qualityRequirement: "cheapest_that_works",
+        repeatedPrefixShare: 0.7,
+        batchableShare: 0.9,
+      },
+    ];
+
+    const expected = optimizeWorkloads(sampleWorkloads);
+    const statelessId = encodeStatelessReportId(
+      sampleWorkloads,
+      "2026-12-20T12:00:00.000Z"
+    );
+    assert.ok(statelessId.startsWith("s1_"));
+    assert.ok(statelessId.length < 300);
+
+    const decoded = decodeStatelessReportId(statelessId);
+    assert.ok(decoded);
+    assert.equal(decoded.workloads.length, 2);
+    assert.ok(
+      Math.abs(decoded.report.totalAnnualSavings - expected.totalAnnualSavings) < 0.05
+    );
+    assert.equal("email" in decoded, false);
+    assert.equal("companyName" in decoded, false);
+  });
+
+  it("rejects corrupted or tampered stateless report IDs safely", () => {
+    assert.equal(decodeStatelessReportId("s1_not_valid_deflate_payload!!"), null);
+    assert.equal(decodeStatelessReportId("s1_AAAAAAAAAAAA"), null);
+    assert.equal(decodeStatelessReportId("random_short_id"), null);
   });
 });

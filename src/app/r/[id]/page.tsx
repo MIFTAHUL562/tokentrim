@@ -66,7 +66,11 @@ export default async function PublicReportPage({ params }: PageProps) {
             TokenTrim LLM Cost Optimization Report
           </h1>
           <p className="mt-1 text-xs text-slate-400">
-            Report ID: <code>{record.id}</code> · Generated{" "}
+            Report ID:{" "}
+            <code>
+              {record.id.length > 18 ? `${record.id.slice(0, 16)}…` : record.id}
+            </code>{" "}
+            · Generated{" "}
             {new Date(record.createdAt).toLocaleDateString("en-US", {
               year: "numeric",
               month: "short",

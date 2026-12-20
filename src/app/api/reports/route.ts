@@ -68,11 +68,12 @@ export async function POST(req: NextRequest) {
 
   // Recompute report deterministically on the server so client cannot tamper with savings
   const report = optimizeWorkloads(normalizedWorkloads);
-  const id = generateReportId();
+  const createdAt = new Date().toISOString();
+  const id = generateReportId(normalizedWorkloads, createdAt);
 
   const { storage } = await saveReport({
     id,
-    createdAt: new Date().toISOString(),
+    createdAt,
     email: parsed.data.email,
     companyName: parsed.data.companyName || undefined,
     role: parsed.data.role || undefined,
