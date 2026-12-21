@@ -232,6 +232,23 @@ export default function ResultsDashboard({
                   <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" aria-hidden="true" />
                   <span>{line.reason}</span>
                 </p>
+                <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                  <span className="rounded bg-slate-800/90 px-2 py-0.5">
+                    Downgrade: {formatUsd(line.levers.modelDowngrade)}
+                  </span>
+                  <span className="rounded bg-slate-800/90 px-2 py-0.5">
+                    Caching: {formatUsd(line.levers.promptCaching)}
+                  </span>
+                  <span className="rounded bg-slate-800/90 px-2 py-0.5">
+                    Batch: {formatUsd(line.levers.batchPricing)}
+                  </span>
+                  <span className="rounded bg-slate-800/90 px-2 py-0.5">
+                    Routing: {formatUsd(line.levers.smartRouting)}
+                  </span>
+                  <span className="rounded bg-slate-800/90 px-2 py-0.5 text-fuchsia-300">
+                    Meterline 20%: {formatUsd(line.levers.committedCapacity)}
+                  </span>
+                </div>
               </div>
 
               <div className="text-right">
