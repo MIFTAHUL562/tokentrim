@@ -14,7 +14,7 @@
 
 ## Product Screenshots & Demo Video
 
-- **Demo Walkthrough Video (60s End-to-End Flow):** [Watch Live Walkthrough / Interactive Demo](https://tokentrim-peach.vercel.app/#calculator) *(Full 60-second screen-recorded walkthrough link updated in final Day 6 release notes)*
+- **Interactive Guided Demo Walkthrough:** [Launch TokenTrim Guided Demo](https://tokentrim-peach.vercel.app/demo)
 
 ### 1. Cold-Arrival Hero, Plain-English AI Intake & Multi-Line Workload Builder
 ![TokenTrim Hero and Multi-Line Workload Builder](public/screenshots/01-hero-workload-builder.png)
